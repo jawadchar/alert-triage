@@ -66,7 +66,7 @@ main.py                   ← CLI: --incident <num> | --json <file> | --stdin
 
 Against a real incident (Sentinel #357335 — "Malicious PowerShell Execution", severity High):
 
-![Terminal run — agent tool calls](screenshots/triage-agent-terminal-run.png)
+![Terminal run — agent tool calls](alert-triage/screenshots/triage-agent-terminal-run.png)
 
 13 tool calls: incident pull → related alerts → `DeviceProcessEvents` query on the target host → 5 hash enrichments → IP enrichment → MITRE lookups for T1059, T1059.001, T1059.003, T1105 (the last three self-identified by the agent beyond Sentinel's original tagging).
 
@@ -86,22 +86,22 @@ Explorer → cmd.exe → PowerShell with execution policy bypass → external do
 ## Output
 
 ### Summary and Incident Metadata
-![Summary and metadata](screenshots/triage-agent-brief-summary.png)
+![Summary and metadata](alert-triage/screenshots/triage-agent-brief-summary.png)
 
 ### Entities and ATT&CK Mapping
 Every entity extracted with enrichment inline. MITRE table built from observed behavior, not just what Sentinel tagged.
 
-![Entities and ATT&CK mapping](screenshots/triage-agent-entities-attack.png)
+![Entities and ATT&CK mapping](alert-triage/screenshots/triage-agent-entities-attack.png)
 
 ### Alert Context — Process Chain
 Full process chain reconstruction with per-event analyst assessments and anomaly flags.
 
-![Alert context and process chain](screenshots/triage-agent-alert-context.png)
+![Alert context and process chain](alert-triage/screenshots/triage-agent-alert-context.png)
 
 ### Enrichment Results and Recommended Actions
 All IOC verdicts consolidated. Numbered, prioritized response steps naming the specific entity, action, and tool.
 
-![Enrichment and recommended actions](screenshots/triage-agent-enrichment-actions.png)
+![Enrichment and recommended actions](alert-triage/screenshots/triage-agent-enrichment-actions.png)
 
 Briefs are saved as timestamped markdown files in `output/` — ready to paste into a ticket, attach to a case, or push to a wiki.
 
