@@ -1,0 +1,4 @@
+anthropic>=0.49.0
+azure-identity>=1.15.0
+requests>=2.31.0
+python-dotenv>=1.0.0

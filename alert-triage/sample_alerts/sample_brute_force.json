@@ -1,0 +1,58 @@
+{
+  "id": "/subscriptions/3c95e63a-895a-4386-991e-edbbf57de5c8/resourceGroups/cyber-range-admin-soc/providers/Microsoft.OperationalInsights/workspaces/LAW-Cyber-Range/providers/Microsoft.SecurityInsights/incidents/a1b2c3d4-0001-4abc-8def-111122223333",
+  "name": "a1b2c3d4-0001-4abc-8def-111122223333",
+  "type": "Microsoft.SecurityInsights/incidents",
+  "properties": {
+    "incidentNumber": 9001,
+    "title": "Password Spray Attack — Multiple Failed Authentications from Single IP",
+    "description": "A single external IP address has generated over 300 failed authentication attempts against 47 distinct user accounts within a 15-minute window. Activity matches a password spray pattern (low volume per account, high breadth). One account (jsmith@cyber-range.local) had a successful sign-in from the same IP shortly after the spray.",
+    "severity": "High",
+    "status": "New",
+    "owner": { "assignedTo": null },
+    "createdTimeUtc": "2026-04-25T09:14:32Z",
+    "lastModifiedTimeUtc": "2026-04-25T09:14:32Z",
+    "tactics": ["CredentialAccess", "InitialAccess"],
+    "techniques": ["T1110.003", "T1078"],
+    "labels": [],
+    "alerts": [
+      {
+        "id": "alert-001",
+        "displayName": "Password spray attack (succeeded)",
+        "severity": "High",
+        "entities": [
+          {
+            "kind": "Ip",
+            "properties": { "address": "185.220.101.47" }
+          },
+          {
+            "kind": "Account",
+            "properties": {
+              "accountName": "jsmith",
+              "upnSuffix": "cyber-range.local",
+              "objectGuid": "b3f1a2c9-0001-0002-0003-000000000001"
+            }
+          },
+          {
+            "kind": "Host",
+            "properties": {
+              "hostName": "WIN-DC01",
+              "dnsDomain": "cyber-range.local",
+              "osFamily": "Windows",
+              "osVersion": "Windows Server 2022"
+            }
+          }
+        ],
+        "extendedProperties": {
+          "FailedAttempts": "312",
+          "AffectedAccounts": "47",
+          "AttackDurationMinutes": "14",
+          "SuccessfulLogins": "1",
+          "SuccessfulAccount": "jsmith@cyber-range.local",
+          "SourceIP": "185.220.101.47",
+          "Protocol": "Kerberos",
+          "TargetDomain": "CYBER-RANGE"
+        }
+      }
+    ]
+  }
+}
